@@ -1,21 +1,25 @@
 ﻿// See https://aka.ms/new-console-template for more information
 using CONSOLE_RPG_DND;
+using CONSOLE_RPG_DND.Dice;
+using CONSOLE_RPG_DND.Entities;
 using System.Security.Cryptography.X509Certificates;
 
 
-Console.WriteLine("Test de tirada de dados:\n");
-
+// esto eventualmente va a estar dentro de la clase especifica de cada tipo de personaje 
+var attrs = new Dictionary<Attributes, int>
+{
+    { Attributes.Str, 3 },
+    { Attributes.Dex, 1 },
+    { Attributes.Con, 2 },
+    { Attributes.Inte, 0 },
+    { Attributes.Sab, 0 },
+    { Attributes.Char, -1 }
+};
+Character PJ = new Character("Mirko", 10, attrs);
+Console.WriteLine(PJ);
 do
 {
-    //var normal = Dice.RollD20(5, 5, advantage: true);
-    //var advantage = Dice.RollD20(advantage : true);
-    //var disadvantage = Dice.RollD20(disadvantage: true);
-    //Console.WriteLine(normal);
-    //Console.WriteLine(advantage);
-    //Console.WriteLine(disadvantage);
-
-    var damageRoll = Dice.RollDamage(2, 4, -5);
-    Console.WriteLine(damageRoll);
-
+    PJ.LevelUp();
+    Console.WriteLine(PJ);
     Console.ReadKey();
 } while (true);

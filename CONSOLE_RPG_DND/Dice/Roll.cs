@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace CONSOLE_RPG_DND
+namespace CONSOLE_RPG_DND.Dice
 {
     public struct D20Result
     {
@@ -71,7 +71,7 @@ namespace CONSOLE_RPG_DND
             Modifier = modifier;
             IsCrit = isCrit;
             int sum = rolls.Sum();
-            Total = isCrit ? (sum * 2) + modifier : sum + modifier;
+            Total = isCrit ? sum * 2 + modifier : sum + modifier;
             if (Total <= 0) Total = 1;
         }
 
@@ -87,11 +87,11 @@ namespace CONSOLE_RPG_DND
     }
 
 
-    internal class Dice
+    public static class Roll
     {
         static Random rnd = new Random();
 
-        public static D20Result RollD20(int mod = 0, int critMod = 0,
+        public static D20Result D20(int mod = 0, int critMod = 0,
                                        bool advantage = false, bool disadvantage = false)
         {
             if (advantage && disadvantage)
@@ -109,7 +109,7 @@ namespace CONSOLE_RPG_DND
             return new D20Result(finalRoll, mod, critMod, advantage, disadvantage, roll1, roll2);
         }
 
-        public static DamageResult RollDamage(int quantity, int faces, int mod = 0, bool isCrit = false)
+        public static DamageResult Damage(int quantity, int faces, int mod = 0, bool isCrit = false)
         {
             int[] rolls = new int[quantity];
             for (int i = 0; i < quantity; i++)

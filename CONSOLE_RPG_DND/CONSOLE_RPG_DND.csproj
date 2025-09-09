@@ -7,4 +7,10 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Folder Include="Dungeon\" />
+    <Folder Include="Shop\" />
+    <Folder Include="Combat\" />
+  </ItemGroup>
+
 </Project>
